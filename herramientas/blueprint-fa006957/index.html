@@ -260,7 +260,7 @@ footer{position:relative;z-index:1;font-size:13px;color:var(--ink2);padding-bloc
   </div>
 </div></section>
 
-<footer class="pg"><span>Material propiedad de Orangy Integrated Marketing</span><span>No por velocidad. Por dirección.</span></footer>
+<footer class="pg"><span>Material propiedad de Orangy Integrated Marketing</span><span>Claridad que vende.</span></footer>
 <div class="toast" id="toast">Copiado</div>
 
 <script>
@@ -428,7 +428,7 @@ $('pdf').addEventListener('click',async()=>{
   // memoria
   const footer=(pg)=>{ doc.setFontSize(7); doc.setTextColor(...mute); doc.setFont('helvetica','normal');
     doc.text('Los resultados de esta lectura se interpretan únicamente en sesión con Orangy. No constituyen un plan ni sustituyen la propuesta. Material propiedad de Orangy Integrated Marketing.', M, H-16, {maxWidth:W-2*M-48});
-    doc.text('No por velocidad. Por dirección.', W-M, H-16, {align:'right'}); doc.text('FOLIO '+folio+'  ·  '+pg, W-M, H-11, {align:'right'}); };
+    doc.text('Claridad que vende.', W-M, H-16, {align:'right'}); doc.text('FOLIO '+folio+'  ·  '+pg, W-M, H-11, {align:'right'}); };
   if(st.general){
     const ls=doc.splitTextToSize(st.general, W-2*M); let fit=Math.floor((H-28-(y+9))/4.2);
     if(fit<Math.min(3,ls.length)){ footer('1/2'); doc.addPage(); doc.setFillColor(...paper); doc.rect(0,0,W,H,'F');
