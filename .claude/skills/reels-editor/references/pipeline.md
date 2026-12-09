@@ -142,3 +142,10 @@ Diseñada con March para los videos de Orangy (no para su marca personal). La ba
 - En ffmpeg: `-framerate 30 -i carpeta/t_%02d.png`, luego `format=rgba,setpts=PTS+(t_corte-8/30)/TB` y `overlay=eof_action=pass`.
 - Sonido que la acompaña (sintetizado, sin material de terceros): whoosh de 0.5 s que empieza 0.30 s antes del corte y un golpe grave en el corte.
 - Uso: una o dos por video, en cambios de tema. No en cada corte.
+
+## 14. Trampas de sincronía y memoria (dic 2026)
+
+- **No uses `alimiter` en la mezcla final.** En ffmpeg 6 se comió unos 0.2 s de audio en cada golpe fuerte de efecto (las transiciones) y el audio terminó 0.6 s adelantado al final del reel. La mezcla de voz + efectos se hace en numpy (suma, compresión suave con `tanh` solo arriba de 0.9, WAV) y se une con `-c:v copy`.
+- **Verificación obligatoria de sincronía**: por cada tramo del corte, correlación cruzada entre el audio final y el original (debe dar 0.000 s en todos) y comparar la duración del audio contra la del video. Un desfase que crece hacia el final casi siempre es audio perdido en un filtro.
+- **Reordenar frases** (gancho al inicio): `trim` para los tramos movidos y `select` solo para el último bloque. Con `select` en todos, `concat` espera el final del archivo y ffmpeg se queda sin memoria. El audio va con `atrim` + `concat` y todos los cortes cuantizados a 1/30 s.
+- **Gancho**: el letrero grande debe estar en pantalla desde el primer cuadro y la frase más fuerte se dice en el primer segundo y medio; un cambio visual cada 3 a 5 s atado a lo que se dice (corte con cambio de escala, palabra clave en bloque o pantalla con gráfico), sin encimar varios a la vez.
