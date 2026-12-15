@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario de contenido Cedar Valley</title>
+<meta name="claude:search" content="Calendario de contenido para Instagram de un colegio, organizado por meses. Cada mes tiene dos pestañas: textos para aprobar, en tarjetas por día con lo que dice cada slide o pantalla y el caption, y contenido listo, con las piezas terminadas y su caption para copiar. La persona aprueba o comenta cada día y envía su revisión. Parecido a una parrilla de contenido para aprobación de cliente.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light only">
+<link rel="icon" href="img/escudo_azul_profundo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark]{color-scheme:light;
+--azul:#22459E;--prof:#142A5C;--cielo:#DCE5F7;--crema:#FAF6EE;--coral:#F27A57;--most:#F5B841;--verde:#5BB381;
+--bg:#FAF6EE;--card:#fff;--ink:#142A5C;--soft:#4A5B82;
+--line:#E6E0D3;--chip:#DCE5F7}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+html,body{background:#FAF6EE}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;margin:0;line-height:1.05}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--most);outline-offset:2px}
+
+/* portada */
+.hero{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);
+ padding:calc(28px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right)) 34px max(20px,env(safe-area-inset-left))}
+.hero .sh{position:absolute;pointer-events:none}
+.hero .s1{width:170px;right:-80px;top:-70px;opacity:.95}
+.hero .s2{width:150px;right:-50px;bottom:-80px;opacity:.8}
+.hero .in{position:relative;max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:500;font-size:14px;color:var(--soft)}
+.brand img{width:44px;height:auto}
+.hero h1{font-size:clamp(34px,9vw,52px);font-weight:800;margin:22px 0 10px;letter-spacing:-.5px}
+.hero p{margin:0;max-width:34em;color:var(--soft);font-size:16px}
+.hero h1{color:var(--azul)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px;color:var(--soft)}
+.stat b{display:block;font:700 24px/1.1 Poppins,sans-serif;color:var(--azul)}
+.prog{margin-top:20px;height:10px;border-radius:9px;background:var(--chip);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--verde);border-radius:9px;transition:width .4s}
+.progt{margin-top:8px;font-size:14px;color:var(--soft)}
+
+/* cómo revisar */
+.how{max-width:760px;margin:22px auto 0;padding:0 20px}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;font-size:14px;color:var(--soft)}
+.how li b{display:block;color:var(--ink);font:700 15px/1.2 Poppins,sans-serif;margin-bottom:4px}
+@media(max-width:560px){.how ol{grid-template-columns:1fr}}
+
+/* barra pegajosa */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:22px}
+.bar .in{max-width:760px;margin:0 auto;padding:10px 20px 12px}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.filters::-webkit-scrollbar,.days::-webkit-scrollbar{display:none}
+.f{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.f[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.d{flex:none;scroll-snap-align:start;width:46px;height:52px;border-radius:14px;border:0;background:var(--chip);display:grid;place-items:center;font:700 16px/1 Poppins,sans-serif;position:relative;color:var(--ink)}
+.d small{display:block;font:500 10px/1 Lexend,sans-serif;margin-top:3px;opacity:.75}
+.d[data-t=reel]{box-shadow:inset 0 -4px 0 var(--coral)}
+.d[data-t=carrusel]{box-shadow:inset 0 -4px 0 var(--azul)}
+.d[data-t=historia]{box-shadow:inset 0 -4px 0 var(--most)}
+.d.ok{background:var(--verde);color:#fff}
+.d.cm::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.d.hid{display:none}
+
+/* tarjetas */
+main{max-width:760px;margin:0 auto;padding:18px 16px 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;margin-bottom:16px;transition:border-color .3s}
+.card.ok{border-color:var(--verde)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{font:800 30px/1 Poppins,sans-serif}
+.tag{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600}
+.tag.reel{background:#FDE3DA;color:#8A2E12}
+.tag.carrusel{background:var(--cielo);color:var(--prof)}
+.tag.historia{background:#FDEFC9;color:#6B4A00}
+.state{margin-left:auto;font-size:13px;color:var(--soft)}
+.card.ok .state{color:var(--verde);font-weight:600}
+.card h2{font-size:clamp(21px,5.4vw,26px);font-weight:700;margin:14px 0 4px;line-height:1.18}
+.lbl{font-size:13px;font-weight:600;color:var(--soft);margin:18px 0 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
+.steps li>span{width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font:700 13px/1 Poppins,sans-serif}
+.steps em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:2px}
+.steps .ans{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:10px;background:#EEF7F1;font-size:14px}
+.desc{font-size:15.5px;margin:0}
+.cap{position:relative;background:#F6F2E9;border-radius:18px;padding:16px 16px 14px;font-size:15px;white-space:pre-line}
+.cap .tags{color:var(--azul);font-weight:500}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:10px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+video{display:block;width:100%;max-width:280px;aspect-ratio:9/16;border-radius:20px;background:#000;margin-top:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ap{flex:1 1 160px;min-height:50px;border-radius:16px;border:0;background:var(--azul);color:#fff;font:600 16px/1 Poppins,sans-serif}
+.card.ok .ap{background:var(--verde)}
+.cb{flex:1 1 160px;min-height:50px;border-radius:16px;border:1.5px solid var(--line);background:transparent;font-weight:500}
+.cbox{display:none;margin-top:12px}
+.cbox.on{display:block}
+textarea{width:100%;min-height:96px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:12px;font-size:16px;resize:vertical}
+.saved{font-size:13px;color:var(--soft);margin-top:4px;min-height:18px}
+.empty{padding:40px 10px;text-align:center;color:var(--soft)}
+
+/* envío */
+.send{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left));background:var(--card);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,42,92,.08)}
+.send .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.send p{margin:0;font-size:14px;flex:1;color:var(--soft)}
+.send p b{color:var(--ink);font-family:Poppins,sans-serif}
+.sb{flex:none;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--azul);color:#fff;font:700 15px/1 Poppins,sans-serif}
+
+/* diálogo */
+dialog{border:0;border-radius:24px;padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,42,92,.55)}
+.dl{padding:22px}
+.dl h3{font-size:22px;margin-bottom:8px}
+.dl p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.dl label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.dl input{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.sum{max-height:30vh;overflow:auto;background:var(--bg);border-radius:14px;padding:12px;font-size:14px;white-space:pre-line;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button,.row .btn{flex:1 1 140px;min-height:48px;border-radius:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px}
+.pri{border:0;background:var(--azul);color:#fff}
+.sec{border:1.5px solid var(--line);background:transparent}
+.msg{font-size:14px;margin-top:12px;min-height:20px}
+.wa{display:inline-block;margin-top:6px;color:var(--azul);font-weight:600}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:0 20px 20px}
+.months{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:22px}
+.months::-webkit-scrollbar{display:none}
+.m{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:500}
+.m[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul);font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--chip);margin-bottom:10px}
+.tab{min-height:44px;border:0;border-radius:12px;background:transparent;font:600 14px/1.15 Poppins,sans-serif;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(20,42,92,.15)}
+.tab small{display:block;font:500 11px/1.2 Lexend,sans-serif;margin-top:2px}
+.media{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:4px}
+.media>*{flex:none;scroll-snap-align:start;width:min(280px,78%);aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#000}
+.media video{aspect-ratio:9/16;max-width:none;margin:0}
+.done{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:99px;background:#E4F4EA;color:#1E6B40;font-size:13px;font-weight:600}
+.empty b{display:block;font:700 20px/1.2 Poppins,sans-serif;color:var(--ink);margin-bottom:6px}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <img class="sh s1" src="img/forma_mancha_mostaza.png" alt="">
+ <img class="sh s2" src="img/forma_arco_cielo.png" alt="">
+ <div class="in">
+  <div class="brand"><img src="img/escudo_azul_profundo.png" alt="Escudo Cedar Valley"> Cedar Valley School · Redes sociales</div>
+  <h1 id="htitle">Contenido del mes</h1>
+  <p id="hdesc">Revisa y aprueba los textos de cada contenido. Con tu aprobación diseñamos las piezas.</p>
+  <div class="stats" id="hstats"></div>
+  <div id="hprog"><div class="prog" aria-hidden="true"><i id="pbar"></i></div><div class="progt" id="ptxt"></div></div>
+  <div class="months" id="months" aria-label="Meses"></div>
+ </div>
+</header>
+
+<nav class="bar" aria-label="Navegación del mes">
+ <div class="in">
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="t-textos" data-tab="textos">Textos para aprobar<small id="tc1"></small></button>
+   <button class="tab" role="tab" id="t-listos" data-tab="listos">Contenido listo<small id="tc2"></small></button>
+  </div>
+  <div id="tools">
+   <div class="filters" id="filters">
+    <button class="f" data-f="todos" aria-pressed="true">Todos</button>
+    <button class="f" data-f="reel" aria-pressed="false">Reels</button>
+    <button class="f" data-f="carrusel" aria-pressed="false">Carruseles</button>
+    <button class="f" data-f="historia" aria-pressed="false">Historias</button>
+    <button class="f" data-f="pend" aria-pressed="false">Por aprobar</button>
+   </div>
+   <div class="days" id="days"></div>
+  </div>
+ </div>
+</nav>
+
+<main id="list"></main>
+
+<footer>Propuesta de Orangy Integrated Marketing para Cedar Valley School.<br>Los diseños se realizan después de aprobar los textos.</footer>
+
+<div class="send" id="sendbar">
+ <div class="in">
+  <p id="stxt"></p>
+  <button class="sb" id="openSend">Enviar por WhatsApp</button>
+ </div>
+</div>
+
+<dialog id="dlg">
+ <div class="dl">
+  <h3>Enviar revisión</h3>
+  <p>Se abrirá WhatsApp con este mensaje listo para enviar.</p>
+  <div class="sum" id="sum"></div>
+  <div class="row">
+   <button type="button" class="sec" id="closeSend">Seguir revisando</button>
+   <a class="pri btn" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+  </div>
+ </div>
+</dialog>
+
+<script src="meses.js"></script>
+<script>
+{
+const WA='525538850866';
+const M=window.MESES||[];
+const TN={reel:'Reel',carrusel:'Carrusel',historia:'Historia'};
+const LV={reel:'Cómo se ve',carrusel:'Slide por slide',historia:'Pantalla por pantalla'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let mes=M[M.length-1],tab='textos',filt='todos',S={};
+const key=()=>'cedar-cal-'+mes.id;
+const load=()=>{try{S=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){S={}}};
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}};
+const st=n=>S[n]||(S[n]={ok:false,c:''});
+const D=()=>mes.textos;
+
+const steps=d=>d.ve.map((v,i)=>`<li><span>${i+1}</span><div>${esc(v[0])}${v[1]?`<em>${esc(v[1])}</em>`:''}${v[2]?`<span class="ans">${esc(v[2])}</span>`:''}</div></li>`).join('');
+const capBox=(d,copy)=>d.cap?`<div class="lbl">Caption</div><div class="cap" id="cap${d.n}">${esc(d.cap)}\n\n<span class="tags">${esc(d.tags)}</span></div>${copy?`<button class="copy" data-copy="${d.n}">Copiar caption</button>`:''}`:'';
+
+const cardT=d=>{const s=st(d.n);return `<article class="card${s.ok?' ok':''}" id="dia-${d.n}">
+ <div class="top"><span class="num">Día ${d.n}</span><span class="tag ${d.t}">${TN[d.t]}</span><span class="state">${s.ok?'Aprobado':'Por aprobar'}</span></div>
+ <h2>${esc(d.tema)}</h2>
+ <div class="lbl">${LV[d.t]}</div><ol class="steps">${steps(d)}</ol>
+ ${capBox(d,false)}
+ <div class="acts"><button class="ap" data-ap="${d.n}" aria-pressed="${s.ok}">${s.ok?'Aprobado ✓':'Aprobar'}</button><button class="cb" data-cb="${d.n}" aria-expanded="${!!s.c}">${s.c?'Ver comentario':'Comentar'}</button></div>
+ <div class="cbox${s.c?' on':''}"><label class="lbl" for="c${d.n}">Comentario para el día ${d.n}</label><textarea id="c${d.n}" data-c="${d.n}" placeholder="Escribe qué te gustaría cambiar">${esc(s.c)}</textarea><div class="saved" id="sv${d.n}"></div></div>
+</article>`};
+
+const cardL=d=>`<article class="card" id="listo-${d.n}">
+ <div class="top"><span class="num">Día ${d.n}</span><span class="tag ${d.t}">${TN[d.t]}</span><span class="done">Listo para publicar</span></div>
+ <h2>${esc(d.tema)}</h2>
+ <div class="media">${(d.media||[]).map(m=>m.video?`<video src="${esc(m.video)}" poster="${esc(m.poster||'')}" controls playsinline preload="none"></video>`:`<img src="${esc(m.img)}" alt="Día ${d.n}" loading="lazy">`).join('')}</div>
+ ${capBox(d,true)}
+</article>`;
+
+const vis=d=>filt==='todos'||(filt==='pend'?!st(d.n).ok:d.t===filt);
+const list=$('list'),days=$('days');
+
+const render=()=>{
+ $('months').innerHTML=M.map(m=>`<button class="m" data-m="${esc(m.id)}" aria-pressed="${m===mes}">${esc(m.nombre)}</button>`).join('');
+ const L=mes.listos||[];
+ $('tc1').textContent=`${D().length} contenidos`;$('tc2').textContent=L.length?`${L.length} ${L.length==1?'pieza':'piezas'}`:'Aún sin piezas';
+ $('t-textos').setAttribute('aria-selected',tab==='textos');$('t-listos').setAttribute('aria-selected',tab==='listos');
+ const T=tab==='textos';
+ ['tools','hprog','sendbar'].forEach(i=>$(i).classList.toggle('hidden',!T));
+ $('htitle').textContent=`${mes.nombre} · ${T?'Textos':'Contenido listo'}`;
+ $('hdesc').textContent=T?'Revisa y aprueba los textos de cada contenido. Con tu aprobación diseñamos las piezas.':'Aquí están las piezas ya diseñadas, con su caption listo para copiar y publicar.';
+ const n=k=>D().filter(d=>d.t===k).length;
+ $('hstats').innerHTML=T?`<div class="stat"><b>${n('reel')+n('carrusel')}</b>posts de feed</div><div class="stat"><b>${n('historia')}</b>historias</div>`:`<div class="stat"><b>${L.length}</b>de ${D().length} listas</div>`;
+ if(T){
+  const v=D().filter(vis);
+  list.innerHTML=v.length?v.map(cardT).join(''):'<p class="empty"><b>Todo aprobado</b>Ya puedes enviar tu revisión.</p>';
+  days.innerHTML=D().map(d=>{const s=st(d.n);return `<button class="d${s.ok?' ok':''}${s.c.trim()?' cm':''}${vis(d)?'':' hid'}" data-t="${d.t}" data-go="${d.n}" aria-label="Día ${d.n}, ${TN[d.t]}">${d.n}<small>${TN[d.t].slice(0,4)}</small></button>`}).join('');
+  stats();
+ }else{
+  list.innerHTML=L.length?L.map(cardL).join(''):'<p class="empty"><b>Aún no hay piezas listas</b>Cuando se aprueben los textos, aquí aparecerán los posts diseñados.</p>';
+ }
+ const h=T?'':'-listos';if(location.hash!=='#'+mes.id+h)history.replaceState(null,'','#'+mes.id+h);
+};
+const stats=()=>{
+ const ok=D().filter(d=>st(d.n).ok).length,cm=D().filter(d=>st(d.n).c.trim()).length,t=D().length;
+ $('pbar').style.width=(ok/t*100)+'%';$('ptxt').textContent=`${ok} de ${t} aprobados`;
+ $('stxt').innerHTML=`<b>${ok} de ${t}</b> aprobados · ${cm} con comentarios`;
+};
+const refreshDay=n=>{
+ const s=st(n),b=days.querySelector(`[data-go="${n}"]`);
+ if(b){b.classList.toggle('ok',s.ok);b.classList.toggle('cm',!!s.c.trim())}
+ const c=$('dia-'+n);
+ if(c){c.classList.toggle('ok',s.ok);c.querySelector('.state').textContent=s.ok?'Aprobado':'Por aprobar';
+  const a=c.querySelector('.ap');a.textContent=s.ok?'Aprobado ✓':'Aprobar';a.setAttribute('aria-pressed',s.ok)}
+ stats();
+};
+
+$('months').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mes=M.find(m=>m.id===b.dataset.m);load();filt='todos';resetF();render();scrollTo(0,0)});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render()});
+const resetF=()=>document.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;filt=b.dataset.f;resetF();render()});
+days.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const c=$('dia-'+b.dataset.go);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})});
+list.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-ap]'),cb=e.target.closest('[data-cb]'),cp=e.target.closest('[data-copy]');
+ if(a){const n=+a.dataset.ap,s=st(n);s.ok=!s.ok;save();refreshDay(n);if(filt==='pend'&&s.ok)setTimeout(render,500)}
+ if(cb){const box=cb.parentElement.nextElementSibling;box.classList.add('on');cb.setAttribute('aria-expanded','true');box.querySelector('textarea').focus()}
+ if(cp){const d=(mes.listos||[]).find(x=>x.n==cp.dataset.copy);if(!d)return;
+  try{await navigator.clipboard.writeText(d.cap+'\n\n'+d.tags);cp.textContent='Copiado ✓'}catch(err){
+   const r=document.createRange();r.selectNodeContents($('cap'+d.n));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);cp.textContent='Texto seleccionado'}
+  setTimeout(()=>cp.textContent='Copiar caption',1800)}
+});
+let tm;
+list.addEventListener('input',e=>{const t=e.target.closest('[data-c]');if(!t)return;const n=+t.dataset.c;st(n).c=t.value;
+ clearTimeout(tm);tm=setTimeout(()=>{save();refreshDay(n);const sv=$('sv'+n);if(sv)sv.textContent='Guardado en este dispositivo'},400)});
+
+const mesTxt=()=>/^mes\s/i.test(mes.nombre)?`del ${mes.nombre}`:`del mes de ${mes.nombre}`;
+const message=()=>{
+ const t=D(),ok=t.filter(d=>st(d.n).ok).length;
+ if(ok===t.length&&!t.some(d=>st(d.n).c.trim()))return `Marce, ya revisé el calendario ${mesTxt()} y quedó aprobado al 100% ✅`;
+ const items=t.filter(d=>!st(d.n).ok||st(d.n).c.trim()).map(d=>{const s=st(d.n),c=s.c.trim();
+  return `• Día ${d.n} (${TN[d.t]}): ${c?c:'pendiente'}${s.ok&&c?' (aprobado con comentario)':''}`}).join('\n');
+ return `Marce, ya revisé el calendario ${mesTxt()} y hay algunos elementos por aprobar:\n\n${items}\n\nAprobados: ${ok} de ${t.length}`;
+};
+const dlg=$('dlg');
+$('openSend').addEventListener('click',()=>{const m=message();$('sum').textContent=m;$('waLink').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
+$('closeSend').addEventListener('click',()=>dlg.close());
+
+const route=()=>{const h=location.hash.slice(1),lt=h.endsWith('-listos'),id=lt?h.slice(0,-7):h,m=M.find(x=>x.id===id);
+ if(m){if(m!==mes){mes=m;load()}tab=lt?'listos':'textos'}};
+if(!mes){list.innerHTML='<p class="empty">Sin contenido todavía.</p>'}else{load();route();render();addEventListener('hashchange',()=>{route();render()})}
+}
+</script>
+</body>
+</html>
