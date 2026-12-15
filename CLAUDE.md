@@ -68,3 +68,7 @@ Nota: el sitio orangy.com.mx no se pudo leer desde el entorno remoto (bloqueado 
 - **Compartir**: `img/og-image.png` (1200×630, logo+barra) como og:image con URL ABSOLUTA (actualizarla si cambia el dominio), favicon naranjita (`img/favicon*.png`, generados de HTML con Montserrat).
 - Cinta de logos: filtro CSS `brightness(0) invert(.47)` = gris medio uniforme; hover restaura.
 - Para procesar imágenes nuevas de casos: recorte cover a 4:5 centrado en el sujeto, JPG calidad 90, ~1400px+ de ancho.
+
+## Calendario de contenido Cedar Valley (cliente)
+
+`clientes/cedar-calendario-89f71866/` — sitio para que Paola (Cedar Valley) apruebe textos por día y envíe su revisión por WhatsApp a March (55 3885 0866). Branding Cedar (Poppins/Lexend, fondo crema #FAF6EE, azul solo de acento), noindex. Contenido en `meses.js` (cada mes: pestaña de textos + pestaña de contenido listo); para un mes nuevo se agrega un bloque. Se publica al subir a la rama principal (Pages, `claude/new-session-c95esg`).
