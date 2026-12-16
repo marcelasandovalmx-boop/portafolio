@@ -54,7 +54,7 @@ window.MESES=[
  tags:'#CedarValley #PrimariaSEP #EducacionInclusiva #Talleres #AprendizajeASuRitmo'},
 {n:16,t:'reel',tema:'La importancia de jugar.',
  ve:[['Abre con el texto: “¿Y el tiempo para jugar?”'],['Paola habla a cámara.'],['Detrás de ella aparecen tres palabras grandes: “autoexigencia”, “jugar” y “pausa”.'],['Entre sus frases hay tomas de los niños en el salón sensorial y en la lectura.'],['Cierra con el escudo y “Aprende. Crece. Florece.”']],
- cap:'Clases de inglés, karate, regularización… ¿y el tiempo para jugar? 🧸\n\nVivimos en un mundo de mucha autoexigencia que recae en papás y en niños. Jugar, crear, imaginar y construir también es aprender 🌱\n\nRegálale a tu familia una pausa 💙\n\nComparte este video con alguien que lo necesite.',
+ cap:'Clases de inglés, regularización… ¿y el tiempo para jugar? 🧸\n\nVivimos en un mundo de mucha autoexigencia que recae en papás y en niños. Jugar, crear, imaginar y construir también es aprender 🌱\n\nRegálale a tu familia una pausa 💙\n\nComparte este video con alguien que lo necesite.',
  tags:'#CedarValley #CrianzaConsciente #Juego #DesarrolloInfantil #PrimariaSEP'},
 {n:17,t:'historia',tema:'Nuestros talleres.',
  ve:[['“Cada semestre rotan nuestros talleres. ¿Cuál elegiría tu hijo?”','Encuesta: 🍳 Cocina / 🌱 Jardinería / 🏺 Cerámica / 🤖 Robótica'],['“Aprende. Crece. Florece. 🌱 Seguimos recibiendo familias”','Sticker de enlace: Escríbenos por WhatsApp']]},
