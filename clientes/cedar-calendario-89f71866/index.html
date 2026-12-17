@@ -137,6 +137,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 20px 20px}
 .media{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:4px}
 .media>*{flex:none;scroll-snap-align:start;width:min(280px,78%);aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#000}
 .media video{aspect-ratio:9/16;max-width:none;margin:0}
+.nota{font-size:13px;line-height:1.45;color:#5b6478;margin:10px 0 0}
 .done{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:99px;background:#E4F4EA;color:#1E6B40;font-size:13px;font-weight:600}
 .empty b{display:block;font:700 20px/1.2 Poppins,sans-serif;color:var(--ink);margin-bottom:6px}
 .hidden{display:none!important}
@@ -179,7 +180,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 20px 20px}
 
 <main id="list"></main>
 
-<footer>Propuesta de Orangy Integrated Marketing para Cedar Valley School.<br>Los diseños se realizan después de aprobar los textos.</footer>
+<footer>Propuesta de Orangy Integrated Marketing para Cedar Valley School.<br>Los diseños se realizan después de aprobar los textos y se revisan en “Contenido listo”.</footer>
 
 <div class="send" id="sendbar">
  <div class="in">
@@ -213,8 +214,9 @@ let mes=M[M.length-1],tab='textos',filt='todos',S={};
 const key=()=>'cedar-cal-'+mes.id;
 const load=()=>{try{S=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){S={}}};
 const save=()=>{try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}};
-const st=n=>S[n]||(S[n]={ok:false,c:''});
-const D=()=>mes.textos;
+const T=()=>tab==='textos';
+const st=n=>{const k=(T()?'':'L')+n;return S[k]||(S[k]={ok:false,c:''})};
+const D=()=>T()?mes.textos:(mes.listos||[]);
 
 const steps=d=>d.ve.map((v,i)=>`<li><span>${i+1}</span><div>${esc(v[0])}${v[1]?`<em>${esc(v[1])}</em>`:''}${v[2]?`<span class="ans">${esc(v[2])}</span>`:''}</div></li>`).join('');
 const capBox=(d,copy)=>d.cap?`<div class="lbl">Caption</div><div class="cap" id="cap${d.n}">${esc(d.cap)}\n\n<span class="tags">${esc(d.tags)}</span></div>${copy?`<button class="copy" data-copy="${d.n}">Copiar caption</button>`:''}`:'';
@@ -228,12 +230,15 @@ const cardT=d=>{const s=st(d.n);return `<article class="card${s.ok?' ok':''}" id
  <div class="cbox${s.c?' on':''}"><label class="lbl" for="c${d.n}">Comentario para el día ${d.n}</label><textarea id="c${d.n}" data-c="${d.n}" placeholder="Escribe qué te gustaría cambiar">${esc(s.c)}</textarea><div class="saved" id="sv${d.n}"></div></div>
 </article>`};
 
-const cardL=d=>`<article class="card" id="listo-${d.n}">
- <div class="top"><span class="num">Día ${d.n}</span><span class="tag ${d.t}">${TN[d.t]}</span><span class="done">Listo para publicar</span></div>
+const cardL=d=>{const s=st(d.n);return `<article class="card${s.ok?' ok':''}" id="dia-${d.n}">
+ <div class="top"><span class="num">Día ${d.n}</span><span class="tag ${d.t}">${TN[d.t]}</span><span class="state">${s.ok?'Aprobado':'Por aprobar'}</span></div>
  <h2>${esc(d.tema)}</h2>
  <div class="media">${(d.media||[]).map(m=>m.video?`<video src="${esc(m.video)}" poster="${esc(m.poster||'')}" controls playsinline preload="none"></video>`:`<img src="${esc(m.img)}" alt="Día ${d.n}" loading="lazy">`).join('')}</div>
+ ${d.nota?`<p class="nota">${esc(d.nota)}</p>`:''}
  ${capBox(d,true)}
-</article>`;
+ <div class="acts"><button class="ap" data-ap="${d.n}" aria-pressed="${s.ok}">${s.ok?'Aprobado ✓':'Aprobar'}</button><button class="cb" data-cb="${d.n}" aria-expanded="${!!s.c}">${s.c?'Ver comentario':'Comentar'}</button></div>
+ <div class="cbox${s.c?' on':''}"><label class="lbl" for="c${d.n}">Comentario para el día ${d.n}</label><textarea id="c${d.n}" data-c="${d.n}" placeholder="Escribe qué te gustaría cambiar">${esc(s.c)}</textarea><div class="saved" id="sv${d.n}"></div></div>
+</article>`};
 
 const vis=d=>filt==='todos'||(filt==='pend'?!st(d.n).ok:d.t===filt);
 const list=$('list'),days=$('days');
@@ -241,21 +246,21 @@ const list=$('list'),days=$('days');
 const render=()=>{
  $('months').innerHTML=M.map(m=>`<button class="m" data-m="${esc(m.id)}" aria-pressed="${m===mes}">${esc(m.nombre)}</button>`).join('');
  const L=mes.listos||[];
- $('tc1').textContent=`${D().length} contenidos`;$('tc2').textContent=L.length?`${L.length} ${L.length==1?'pieza':'piezas'}`:'Aún sin piezas';
+ $('tc1').textContent=`${mes.textos.length} contenidos`;$('tc2').textContent=L.length?`${L.length} ${L.length==1?'pieza':'piezas'}`:'Aún sin piezas';
  $('t-textos').setAttribute('aria-selected',tab==='textos');$('t-listos').setAttribute('aria-selected',tab==='listos');
  const T=tab==='textos';
- ['tools','hprog','sendbar'].forEach(i=>$(i).classList.toggle('hidden',!T));
+ ['tools','hprog','sendbar'].forEach(i=>$(i).classList.toggle('hidden',!T&&!L.length));
  $('htitle').textContent=`${mes.nombre} · ${T?'Textos':'Contenido listo'}`;
- $('hdesc').textContent=T?'Revisa y aprueba los textos de cada contenido. Con tu aprobación diseñamos las piezas.':'Aquí están las piezas ya diseñadas, con su caption listo para copiar y publicar.';
- const n=k=>D().filter(d=>d.t===k).length;
- $('hstats').innerHTML=T?`<div class="stat"><b>${n('reel')+n('carrusel')}</b>posts de feed</div><div class="stat"><b>${n('historia')}</b>historias</div>`:`<div class="stat"><b>${L.length}</b>de ${D().length} listas</div>`;
- if(T){
+ $('hdesc').textContent=T?'Revisa y aprueba los textos de cada contenido. Con tu aprobación diseñamos las piezas.':'Aquí están las piezas ya diseñadas, con su caption listo para copiar. Revisa cada una y apruébala o deja tu comentario.';
+ const n=k=>mes.textos.filter(d=>d.t===k).length;
+ $('hstats').innerHTML=T?`<div class="stat"><b>${n('reel')+n('carrusel')}</b>posts de feed</div><div class="stat"><b>${n('historia')}</b>historias</div>`:`<div class="stat"><b>${L.length}</b>de ${mes.textos.length} listas</div>`;
+ if(T||L.length){
   const v=D().filter(vis);
-  list.innerHTML=v.length?v.map(cardT).join(''):'<p class="empty"><b>Todo aprobado</b>Ya puedes enviar tu revisión.</p>';
+  list.innerHTML=v.length?v.map(T?cardT:cardL).join(''):'<p class="empty"><b>Todo aprobado</b>Ya puedes enviar tu revisión.</p>';
   days.innerHTML=D().map(d=>{const s=st(d.n);return `<button class="d${s.ok?' ok':''}${s.c.trim()?' cm':''}${vis(d)?'':' hid'}" data-t="${d.t}" data-go="${d.n}" aria-label="Día ${d.n}, ${TN[d.t]}">${d.n}<small>${TN[d.t].slice(0,4)}</small></button>`}).join('');
   stats();
  }else{
-  list.innerHTML=L.length?L.map(cardL).join(''):'<p class="empty"><b>Aún no hay piezas listas</b>Cuando se aprueben los textos, aquí aparecerán los posts diseñados.</p>';
+  list.innerHTML='<p class="empty"><b>Aún no hay piezas listas</b>Cuando se aprueben los textos, aquí aparecerán los posts diseñados.</p>';
  }
  const h=T?'':'-listos';if(location.hash!=='#'+mes.id+h)history.replaceState(null,'','#'+mes.id+h);
 };
@@ -274,7 +279,7 @@ const refreshDay=n=>{
 };
 
 $('months').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mes=M.find(m=>m.id===b.dataset.m);load();filt='todos';resetF();render();scrollTo(0,0)});
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;filt='todos';resetF();render()});
 const resetF=()=>document.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));
 $('filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;filt=b.dataset.f;resetF();render()});
 days.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const c=$('dia-'+b.dataset.go);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -294,10 +299,10 @@ list.addEventListener('input',e=>{const t=e.target.closest('[data-c]');if(!t)ret
 const mesTxt=()=>/^mes\s/i.test(mes.nombre)?`del ${mes.nombre}`:`del mes de ${mes.nombre}`;
 const message=()=>{
  const t=D(),ok=t.filter(d=>st(d.n).ok).length;
- if(ok===t.length&&!t.some(d=>st(d.n).c.trim()))return `Marce, ya revisé el calendario ${mesTxt()} y quedó aprobado al 100% ✅`;
+ if(ok===t.length&&!t.some(d=>st(d.n).c.trim()))return T()?`Marce, ya revisé el calendario ${mesTxt()} y quedó aprobado al 100% ✅`:`Marce, ya revisé los diseños ${mesTxt()} y quedaron aprobados al 100% ✅`;
  const items=t.filter(d=>!st(d.n).ok||st(d.n).c.trim()).map(d=>{const s=st(d.n),c=s.c.trim();
   return `• Día ${d.n} (${TN[d.t]}): ${c?c:'pendiente'}${s.ok&&c?' (aprobado con comentario)':''}`}).join('\n');
- return `Marce, ya revisé el calendario ${mesTxt()} y hay algunos elementos por aprobar:\n\n${items}\n\nAprobados: ${ok} de ${t.length}`;
+ return `Marce, ya revisé ${T()?'el calendario':'los diseños'} ${mesTxt()} y hay algunos elementos por aprobar:\n\n${items}\n\nAprobados: ${ok} de ${t.length}`;
 };
 const dlg=$('dlg');
 $('openSend').addEventListener('click',()=>{const m=message();$('sum').textContent=m;$('waLink').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
