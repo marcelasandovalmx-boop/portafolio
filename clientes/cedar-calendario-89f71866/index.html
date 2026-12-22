@@ -234,6 +234,7 @@ const cardL=d=>{const s=st(d.n);return `<article class="card${s.ok?' ok':''}" id
  <div class="top"><span class="num">Día ${d.n}</span><span class="tag ${d.t}">${TN[d.t]}</span><span class="state">${s.ok?'Aprobado':'Por aprobar'}</span></div>
  <h2>${esc(d.tema)}</h2>
  <div class="media">${(d.media||[]).map(m=>m.video?`<video src="${esc(m.video)}" poster="${esc(m.poster||'')}" controls playsinline preload="none"></video>`:`<img src="${esc(m.img)}" alt="Día ${d.n}" loading="lazy">`).join('')}</div>
+ ${(d.media||[]).some(m=>m.dl)?`<button class="copy" data-dl="${d.n}">Descargar ${d.media.length>1?`los ${d.media.length} archivos`:(d.media[0].video?'el video':'la imagen')}</button>`:''}
  ${d.nota?`<p class="nota">${esc(d.nota)}</p>`:''}
  ${capBox(d,true)}
  <div class="acts"><button class="ap" data-ap="${d.n}" aria-pressed="${s.ok}">${s.ok?'Aprobado ✓':'Aprobar'}</button><button class="cb" data-cb="${d.n}" aria-expanded="${!!s.c}">${s.c?'Ver comentario':'Comentar'}</button></div>
@@ -284,7 +285,10 @@ const resetF=()=>document.querySelectorAll('.f').forEach(x=>x.setAttribute('aria
 $('filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;filt=b.dataset.f;resetF();render()});
 days.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const c=$('dia-'+b.dataset.go);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})});
 list.addEventListener('click',async e=>{
- const a=e.target.closest('[data-ap]'),cb=e.target.closest('[data-cb]'),cp=e.target.closest('[data-copy]');
+ const a=e.target.closest('[data-ap]'),cb=e.target.closest('[data-cb]'),cp=e.target.closest('[data-copy]'),dl=e.target.closest('[data-dl]');
+ if(dl){const d=(mes.listos||[]).find(x=>x.n==dl.dataset.dl);if(!d)return;const fs=d.media.filter(m=>m.dl),lab=dl.textContent;dl.disabled=true;
+  for(let i=0;i<fs.length;i++){dl.textContent=fs.length>1?`Descargando ${i+1} de ${fs.length}…`:'Descargando…';const l=document.createElement('a');l.href=fs[i].dl;l.download=fs[i].dl.split('/').pop();document.body.appendChild(l);l.click();l.remove();await new Promise(r=>setTimeout(r,900))}
+  dl.textContent='Descarga lista ✓';setTimeout(()=>{dl.textContent=lab;dl.disabled=false},2000)}
  if(a){const n=+a.dataset.ap,s=st(n);s.ok=!s.ok;save();refreshDay(n);if(filt==='pend'&&s.ok)setTimeout(render,500)}
  if(cb){const box=cb.parentElement.nextElementSibling;box.classList.add('on');cb.setAttribute('aria-expanded','true');box.querySelector('textarea').focus()}
  if(cp){const d=(mes.listos||[]).find(x=>x.n==cp.dataset.copy);if(!d)return;
