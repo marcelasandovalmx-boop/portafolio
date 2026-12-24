@@ -72,3 +72,14 @@ Nota: el sitio orangy.com.mx no se pudo leer desde el entorno remoto (bloqueado 
 ## Calendario de contenido Cedar Valley (cliente)
 
 `clientes/cedar-calendario-89f71866/` — sitio para que Paola (Cedar Valley) apruebe textos por día y envíe su revisión por WhatsApp a March (55 3885 0866). Branding Cedar (Poppins/Lexend, fondo crema #FAF6EE, azul solo de acento), noindex. Contenido en `meses.js` (cada mes: pestaña de textos + pestaña de contenido listo); para un mes nuevo se agrega un bloque. Se publica al subir a la rama principal (Pages, `claude/new-session-c95esg`).
+
+### Publicación Cedar — en qué día vamos (llevar el registro SIEMPRE)
+
+March publica y pide el contenido día por día; cuando pregunte "qué toca hoy", responder con el día siguiente al último registrado aquí y actualizar esta lista.
+
+- Día 3 (carrusel): entregado el 23 dic 2026, en 1080×1440 (3:4), con "¿Te suena familiar?" en el slide 7.
+- Día 4 (historia "Mito o realidad"): confirmado por March el 24 dic 2026. **Siguiente: Día 5 (reel).**
+
+Reglas nuevas de March (dic 2026):
+- **Carruseles y posts de imagen: 1080×1440 (3:4)**, ya no 4:5.
+- **Historias sin sticker de Instagram**: March las programa desde Meta Business Suite, que no deja poner stickers (encuesta, quiz, preguntas). La interacción va dibujada en el arte como llamado a reaccionar/responder (ej. "Reacciona a esta historia: 🔥 si crees que es mito · 👏 si crees que es realidad"). Sin recuadro azul vacío.
