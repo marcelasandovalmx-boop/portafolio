@@ -79,7 +79,8 @@ March publica y pide el contenido día por día; cuando pregunte "qué toca hoy"
 
 - Día 3 (carrusel): entregado el 23 dic 2026, en 1080×1440 (3:4), con "¿Te suena familiar?" en el slide 7.
 - Día 4 (historia "Mito o realidad"): confirmado por March el 24 dic 2026. Versión final sin sticker, con ❌ mito / ✅ realidad y música lo-fi propia (sin audio original).
-- Día 5 (reel matemáticas, Fernanda): entregado el 24 dic 2026 con su caption. **Siguiente: Día 6 (carrusel, ya en 3:4).**
+- Día 5 (reel matemáticas, Fernanda): entregado el 24 dic 2026 con su caption.
+- Día 6 (carrusel "desafiante", 7 slides en 3:4): entregado el 27 dic 2026 con su caption. **Siguiente: Día 7 (historia; aún tiene recuadro azul de sticker, rehacer sin sticker y con la música lo-fi antes de entregar).**
 
 Reglas nuevas de March (dic 2026):
 - **Carruseles y posts de imagen: 1080×1440 (3:4)**, ya no 4:5.
