@@ -82,7 +82,8 @@ March publica y pide el contenido día por día; cuando pregunte "qué toca hoy"
 - Día 5 (reel matemáticas, Fernanda): entregado el 24 dic 2026 con su caption.
 - Día 6 (carrusel "desafiante", 7 slides en 3:4): entregado el 27 dic 2026 con su caption. 
 - Día 7 (historia "¿Cuántos niños hay en cada salón?", 2 pantallas): entregado el 29 dic 2026, sin sticker ("Responde a esta historia" con 5 / 15 / 25) y con la música lo-fi. Encabezado corregido por March: solo "Responde a esta historia" (sin "con tu respuesta").
-- Día 8 (reel de arte, Karen): entregado el 31 dic 2026 con su caption. **Siguiente: Día 9 (historia).** Las historias de los Días 9, 12, 14, 17 y 19 aún tienen recuadro azul: rehacerlas sin sticker y con música antes de entregar.
+- Día 8 (reel de arte, Karen): entregado el 31 dic 2026 con su caption. 
+- Día 9 (historia "¿Qué es lo que más le cuesta a tu hijo?", 2 pantallas): entregado el 1 ene 2027, sin sticker ("Responde a esta historia" + 4 opciones; en la pantalla 2 el sticker de enlace se cambió por botón dibujado "Escríbenos por WhatsApp" + "Link en nuestro perfil") y con música lo-fi. **Siguiente: Día 10 (carrusel, ya en 3:4).** Las historias de los Días 12, 14, 17 y 19 aún tienen recuadro azul: rehacerlas sin sticker y con música antes de entregar.
 
 Reglas nuevas de March (dic 2026):
 - **Carruseles y posts de imagen: 1080×1440 (3:4)**, ya no 4:5.
